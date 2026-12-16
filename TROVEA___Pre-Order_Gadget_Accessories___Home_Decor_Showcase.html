@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport meta for full responsiveness across mobile, tablet, and desktop -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <title>TROVEA — Curated Pre-Order Gadget Accessories &amp; Home Decor (BDT ৳)</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter & Plus Jakarta Sans fonts for crisp editorial + tech legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Configure Tailwind theme tokens matching TROVEA brand colors -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#14213D',
+            'navy-light': '#1E3057',
+            terracotta: '#C87D55',
+            'terracotta-dark': '#AE653E',
+            cream: '#F7F3EB',
+            'cream-card': '#FFFDF9',
+            'cream-muted': '#EFE9DC',
+            sand: '#E2D8C5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base smooth scrolling and warm cream editorial canvas */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F7F3EB;
+      color: #14213D;
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle tactile hover lift for cards */
+    .product-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(20, 33, 61, 0.14);
+      border-color: rgba(200, 125, 85, 0.55);
+    }
+
+    /* Custom scrollbar for drawers/modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4C8B4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C87D55;
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy antialiased selection:bg-terracotta/20 selection:text-navy overflow-x-hidden">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-navy text-cream text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+        <span>Pre-Order Curation via Ali2BD/AliExpress • 15–22 Days Delivery Across Bangladesh</span>
+      </p>
+      <p class="text-cream/80 hidden md:block">
+        40% Advance Booking • Remaining Balance on Cash on Delivery (৳ BDT)
+      </p>
+    </div>
+  </div>
+
+  <!-- 1. STICKY HEADER: TROVEA Brand Logo, Category Filter Tabs, Search Bar, Cart Drawer Trigger -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- TROVEA Brand Emblem + Wordmark -->
+        <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 shrink-0 group focus:outline-none">
+          <!-- Geometric Arch + Precision Circuit Node SVG Emblem -->
+          <svg class="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#14213D" />
+            <!-- Architectural home arch -->
+            <path d="M13 35V22C13 15.9249 17.9249 11 24 11C30.0751 11 35 15.9249 35 22V35" stroke="#F7F3EB" stroke-width="2.4" stroke-linecap="round" />
+            <!-- Inner warm terracotta arch & circuit trace -->
+            <path d="M18 35V23.5C18 20.1863 20.6863 17.5 24 17.5C27.3137 17.5 30 20.1863 30 23.5V27H24.5" stroke="#C87D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Circuit node -->
+            <circle cx="23.5" cy="27" r="2.6" fill="#C87D55" stroke="#14213D" stroke-width="1.2" />
+            <line x1="24" y1="31" x2="24" y2="35" stroke="#F7F3EB" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <div class="leading-none">
+            <span class="font-display font-extrabold tracking-wider text-lg sm:text-xl text-navy block">TROVEA</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-terracotta font-semibold">Pre-Order BD</span>
+          </div>
+        </a>
+
+        <!-- Desktop Category Filter Tabs -->
+        <nav class="hidden lg:flex items-center bg-cream-muted p-1 rounded-xl border border-sand" aria-label="Category Filters">
+          <button type="button" data-category="All" onclick="setCategory('All')" class="category-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer">
+            All
+          </button>
+          <button type="button" data-category="Gadget Accessories" onclick="setCategory('Gadget Accessories')" class="category-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer">
+            Gadget Accessories
+          </button>
+          <button type="button" data-category="Home Decor" onclick="setCategory('Home Decor')" class="category-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer">
+            Home Decor
+          </button>
+        </nav>
+
+        <!-- Search Input + Pre-Order Cart Trigger -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end max-w-md">
+          <div class="relative w-full sm:w-56 md:w-64">
+            <input
+              id="searchInput"
+              type="search"
+              oninput="handleSearch(this.value)"
+              placeholder="Search cases, lamps, decor..."
+              aria-label="Search products"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-cream-card border border-sand rounded-xl text-navy placeholder:text-navy/45 focus:outline-none focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta transition"
+            />
+            <svg class="w-4 h-4 text-navy/50 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+            </svg>
+          </div>
+
+          <!-- Pre-Order Bag Drawer Button -->
+          <button
+            type="button"
+            onclick="openCartDrawer()"
+            aria-label="Open Pre-Order Bag"
+            class="relative inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-cream px-3.5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Pre-Order Bag</span>
+            <span id="cartBadgeCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold bg-terracotta text-cream">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile & Tablet Category Filter Tabs Row -->
+      <div class="flex lg:hidden items-center gap-2 pb-3 overflow-x-auto no-scrollbar">
+        <button type="button" data-category="All" onclick="setCategory('All')" class="category-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer">
+          All
+        </button>
+        <button type="button" data-category="Gadget Accessories" onclick="setCategory('Gadget Accessories')" class="category-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer">
+          Gadget Accessories
+        </button>
+        <button type="button" data-category="Home Decor" onclick="setCategory('Home Decor')" class="category-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer">
+          Home Decor
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO BANNER: Pre-Order Curation from Ali2BD/AliExpress into Bangladesh -->
+  <section class="relative overflow-hidden border-b border-sand bg-gradient-to-br from-cream via-cream-muted to-[#EADFD0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-card border border-sand text-xs sm:text-sm font-semibold text-navy shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span>Curated via Ali2BD / AliExpress for Bangladesh</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy leading-[1.15]">
+            Uncommon <span class="text-terracotta">Gadgets</span> &amp; Aesthetic <span class="text-terracotta">Home Decor</span> on Pre-Order
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-lg text-navy/80 max-w-2xl leading-relaxed">
+            Discover viral iPhone cases, Apple accessories, ambient lamps, and room decor sourced from global suppliers into Bangladesh. Book with a <strong>30%–50% advance</strong> and pay the balance on <strong>Cash on Delivery</strong>.
+          </p>
+
+          <!-- Key Highlights Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="bg-cream-card/90 border border-sand rounded-2xl p-3.5">
+              <div class="text-xs uppercase tracking-wider font-bold text-terracotta">Delivery Window</div>
+              <div class="font-display font-bold text-base sm:text-lg text-navy mt-0.5">15–22 Days</div>
+              <div class="text-xs text-navy/65">Sourced &amp; shipped to BD</div>
+            </div>
+            <div class="bg-cream-card/90 border border-sand rounded-2xl p-3.5">
+              <div class="text-xs uppercase tracking-wider font-bold text-terracotta">Booking Option</div>
+              <div class="font-display font-bold text-base sm:text-lg text-navy mt-0.5">30%–50% Advance</div>
+              <div class="text-xs text-navy/65">bKash / Nagad / Bank</div>
+            </div>
+            <div class="bg-cream-card/90 border border-sand rounded-2xl p-3.5">
+              <div class="text-xs uppercase tracking-wider font-bold text-terracotta">Balance Payment</div>
+              <div class="font-display font-bold text-base sm:text-lg text-navy mt-0.5">Cash on Delivery</div>
+              <div class="text-xs text-navy/65">Pay after arrival in BD</div>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#showcase" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-cream font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-sm transition">
+              <span>Explore Pre-Order Catalog</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#policies" class="inline-flex items-center justify-center gap-2 bg-cream-card hover:bg-cream-muted text-navy border border-sand font-semibold text-sm sm:text-base px-5 py-3.5 rounded-xl transition">
+              <span>How Pre-Order Works</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-navy text-cream rounded-3xl p-6 sm:p-7 shadow-xl border border-navy-light relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-terracotta/15 pointer-events-none"></div>
+            <div class="flex items-center justify-between border-b border-cream/15 pb-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-bold">Batch Drop Preview</span>
+                <h2 class="font-display text-xl font-bold mt-0.5">Curated for BD Buyers</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-terracotta/20 text-terracotta border border-terracotta/30">
+                ৳ BDT Pricing
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-3.5 text-sm">
+              <div class="flex items-center justify-between bg-cream/5 rounded-2xl p-3.5 border border-cream/10">
+                <div>
+                  <div class="font-semibold text-cream">Thermal Color-Shift iPhone Case</div>
+                  <div class="text-xs text-cream/65">Gadget Accessories • 15–20 Days</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-bold text-terracotta">৳890</div>
+                  <div class="text-[11px] text-cream/60">~৳356 adv</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-cream/5 rounded-2xl p-3.5 border border-cream/10">
+                <div>
+                  <div class="font-semibold text-cream">Sunset Projection USB Lamp</div>
+                  <div class="text-xs text-cream/65">Home Decor • 16–22 Days</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-bold text-terracotta">৳1,150</div>
+                  <div class="text-[11px] text-cream/60">~৳460 adv</div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-cream/5 rounded-2xl p-3.5 border border-cream/10">
+                <div>
+                  <div class="font-semibold text-cream">Alpine Loop Apple Watch Band</div>
+                  <div class="text-xs text-cream/65">Gadget Accessories • 15–20 Days</div>
+                </div>
+                <div class="text-right">
+                  <div class="font-bold text-terracotta">৳780</div>
+                  <div class="text-[11px] text-cream/60">~৳312 adv</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-cream/15 flex items-center justify-between text-xs text-cream/75">
+              <span>100% Quality &amp; Damage Check Before Dispatch</span>
+              <button type="button" onclick="openCartDrawer()" class="text-terracotta hover:underline font-semibold cursor-pointer">
+                View Bag →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE PRODUCT SHOWCASE GRID -->
+  <main id="showcase" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <!-- Section Header + Filter Summary & Sort -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs uppercase tracking-[0.18em] font-bold text-terracotta">Pre-Order Catalog</span>
+        <h2 id="catalogHeading" class="font-display text-2xl sm:text-3xl font-extrabold text-navy mt-1">
+          All Curated Pre-Order Items
+        </h2>
+        <p id="catalogSubtext" class="text-sm text-navy/70 mt-1">
+          Select color &amp; model/variant options, preview details, or add directly to your Pre-Order Bag.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="resultCounter" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl bg-cream-muted text-navy border border-sand">
+          Showing 13 items
+        </span>
+        <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-navy">
+          <span>Sort:</span>
+          <select id="sortSelect" onchange="handleSort(this.value)" class="bg-cream-card border border-sand rounded-xl px-3 py-2 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-terracotta/50 cursor-pointer">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High (৳)</option>
+            <option value="price-desc">Price: High to Low (৳)</option>
+            <option value="delivery-asc">Fastest Delivery Days</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- Product Grid Container -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+      <!-- Cards rendered dynamically via JavaScript -->
+    </div>
+
+    <!-- Empty Search / Filter State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-cream-card border border-sand rounded-3xl mt-6">
+      <div class="w-12 h-12 rounded-2xl bg-cream-muted text-terracotta flex items-center justify-center mx-auto mb-3 font-display font-bold text-xl">
+        ?
+      </div>
+      <h3 class="font-display text-lg font-bold text-navy">No matching pre-order items found</h3>
+      <p class="text-sm text-navy/70 mt-1 max-w-md mx-auto">
+        Try clearing your search keyword or switching back to "All" categories to browse Gadget Accessories and Home Decor.
+      </p>
+      <button type="button" onclick="resetFilters()" class="mt-4 inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-cream text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- 5. CLEAR PRE-ORDER & DELIVERY POLICY SECTION -->
+  <section id="policies" class="bg-cream-muted border-t border-b border-sand py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8 sm:mb-10">
+        <span class="text-xs uppercase tracking-[0.18em] font-bold text-terracotta">Transparent Terms</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy mt-1">
+          Pre-Order &amp; Delivery Policy
+        </h2>
+        <p class="text-sm sm:text-base text-navy/75 mt-2">
+          Clear expectations for international Ali2BD/AliExpress sourcing, advance booking, and nationwide delivery across Bangladesh.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Policy Card 1: 15-22 Business Days -->
+        <div class="bg-cream-card border border-sand rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-navy text-cream flex items-center justify-center font-display font-bold text-sm mb-4">
+              15–22d
+            </div>
+            <h3 class="font-display text-lg font-bold text-navy">15–22 Business Days Delivery</h3>
+            <p class="text-sm text-navy/75 mt-2 leading-relaxed">
+              Pre-order items are dispatched to our sourcing hub and shipped to Bangladesh within <strong>15–22 business days</strong> after booking confirmation. Customs or weather delays, if any, are communicated proactively.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-sand text-xs font-semibold text-terracotta">
+            Batch status updates via WhatsApp / Facebook / Instagram
+          </div>
+        </div>
+
+        <!-- Policy Card 2: Advance Payment & COD -->
+        <div class="bg-cream-card border border-sand rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-terracotta text-cream flex items-center justify-center font-display font-bold text-sm mb-4">
+              40%
+            </div>
+            <h3 class="font-display text-lg font-bold text-navy">Advance Booking &amp; COD Balance</h3>
+            <p class="text-sm text-navy/75 mt-2 leading-relaxed">
+              Because each item is sourced specifically against your pre-order, a <strong>30%–50% advance</strong> (defaulting to <strong>40%</strong> in our order estimator) locks your item. Pay the remaining balance via <strong>Cash on Delivery</strong> upon arrival in Bangladesh.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-sand text-xs font-semibold text-terracotta">
+            100% advance refund if an item goes out of stock internationally
+          </div>
+        </div>
+
+        <!-- Policy Card 3: Unbreakable / Quality Guarantee -->
+        <div class="bg-cream-card border border-sand rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-2xl bg-navy text-cream flex items-center justify-center font-display font-bold text-sm mb-4">
+              QC
+            </div>
+            <h3 class="font-display text-lg font-bold text-navy">Quality &amp; Transit Protection</h3>
+            <p class="text-sm text-navy/75 mt-2 leading-relaxed">
+              Every gadget accessory and decor piece undergoes visual and functional inspection upon arrival in Bangladesh, with extra protective bubble/box packing for fragile or lamp items before local courier dispatch.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-sand text-xs font-semibold text-terracotta">
+            Unboxing video recommended for transit damage claims
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-cream pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-cream/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="44" height="44" rx="12" fill="#1E3057" />
+              <path d="M13 35V22C13 15.9249 17.9249 11 24 11C30.0751 11 35 15.9249 35 22V35" stroke="#F7F3EB" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M18 35V23.5C18 20.1863 20.6863 17.5 24 17.5C27.3137 17.5 30 20.1863 30 23.5V27H24.5" stroke="#C87D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="23.5" cy="27" r="2.6" fill="#C87D55" stroke="#1E3057" stroke-width="1.2" />
+            </svg>
+            <div>
+              <span class="font-display font-extrabold tracking-wider text-xl text-cream block leading-none">TROVEA</span>
+              <span class="text-[11px] text-terracotta font-medium">Gadget Accessories &amp; Home Decor</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream/75 max-w-md leading-relaxed">
+            A curated pre-order showcase built for social commerce and lightweight web hosting—connecting Bangladeshi shoppers with uncommon tech gear and aesthetic home decor.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <h4 class="font-display font-bold text-terracotta uppercase text-xs tracking-wider">Categories</h4>
+          <ul class="space-y-2 text-cream/80">
+            <li><button type="button" onclick="setCategory('All'); scrollToCatalog();" class="hover:text-cream transition cursor-pointer">All Pre-Order Items</button></li>
+            <li><button type="button" onclick="setCategory('Gadget Accessories'); scrollToCatalog();" class="hover:text-cream transition cursor-pointer">iPhone &amp; Apple Accessories</button></li>
+            <li><button type="button" onclick="setCategory('Home Decor'); scrollToCatalog();" class="hover:text-cream transition cursor-pointer">Lamps, Vases &amp; Room Decor</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <h4 class="font-display font-bold text-terracotta uppercase text-xs tracking-wider">Social &amp; Order Channels</h4>
+          <p class="text-cream/75 text-xs leading-relaxed">
+            Use the Pre-Order Bag to generate a clean order summary ready to paste into Facebook Messenger, Instagram DM, or WhatsApp.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-lg bg-cream/10 text-xs font-medium text-cream">Facebook</span>
+            <span class="px-3 py-1 rounded-lg bg-cream/10 text-xs font-medium text-cream">Instagram</span>
+            <span class="px-3 py-1 rounded-lg bg-cream/10 text-xs font-medium text-cream">WhatsApp</span>
+            <span class="px-3 py-1 rounded-lg bg-cream/10 text-xs font-medium text-cream">BDT (৳)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/60">
+        <p>© <span id="yearSpan">2026</span> TROVEA Showcase. Free-to-host static storefront template.</p>
+        <p>Prices shown are pre-order showcase estimates in BDT (৳).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 4A. SLIDE-OVER PRE-ORDER BAG DRAWER & ORDER SUMMARY -->
+  <div id="cartBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 bg-navy/60 backdrop-blur-xs hidden transition-opacity"></div>
+  <aside id="cartDrawer" aria-label="Pre-Order Bag" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream text-navy shadow-2xl border-l border-sand translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-sand bg-cream-card flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-lg font-extrabold text-navy">Pre-Order Bag</h3>
+        <p class="text-xs text-navy/65">40% estimated advance • Balance on COD</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" aria-label="Close Pre-Order Bag" class="w-9 h-9 rounded-xl bg-cream-muted hover:bg-sand text-navy flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Footer: Subtotal, 40% Advance, Quick Pre-Order Form & Shareable Summary -->
+    <div id="cartFooterSection" class="border-t border-sand bg-cream-card p-5 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-navy/75">
+          <span>Estimated Subtotal</span>
+          <span id="cartSubtotal" class="font-bold text-navy">৳0</span>
+        </div>
+        <div class="flex justify-between text-navy/75">
+          <span>Estimated Advance Booking (40%)</span>
+          <span id="cartAdvance" class="font-bold text-terracotta">৳0</span>
+        </div>
+        <div class="flex justify-between text-xs text-navy/60 pt-1 border-t border-sand/70">
+          <span>Remaining COD Balance (~60%)</span>
+          <span id="cartCodBalance" class="font-semibold">৳0</span>
+        </div>
+      </div>
+
+      <!-- Quick Pre-Order Request Form -->
+      <form id="preorderForm" onsubmit="submitPreorderRequest(event)" class="space-y-2.5 pt-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-navy/70">Quick Pre-Order Request</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="customerName" type="text" required placeholder="Your Name" class="w-full px-3 py-2 text-xs sm:text-sm bg-cream border border-sand rounded-xl text-navy placeholder:text-navy/45 focus:outline-none focus:ring-2 focus:ring-terracotta/50" />
+          <input id="customerPhone" type="tel" required placeholder="Phone / WhatsApp (01...)" class="w-full px-3 py-2 text-xs sm:text-sm bg-cream border border-sand rounded-xl text-navy placeholder:text-navy/45 focus:outline-none focus:ring-2 focus:ring-terracotta/50" />
+        </div>
+        <input id="customerCity" type="text" required placeholder="Delivery Area / District (e.g., Dhaka, Jashore)" class="w-full px-3 py-2 text-xs sm:text-sm bg-cream border border-sand rounded-xl text-navy placeholder:text-navy/45 focus:outline-none focus:ring-2 focus:ring-terracotta/50" />
+        <button type="submit" class="w-full bg-terracotta hover:bg-terracotta-dark text-cream font-semibold text-sm py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+          Generate Pre-Order Summary
+        </button>
+      </form>
+
+      <!-- Confirmation & Shareable Summary Box (hidden until submitted or requested) -->
+      <div id="orderSummaryBox" class="hidden bg-cream border border-sand rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span id="orderStatusBadge" class="text-xs font-bold text-navy bg-terracotta/20 px-2.5 py-0.5 rounded-full">
+            Pre-Order Request Saved
+          </span>
+          <button type="button" onclick="copyOrderSummary()" class="text-xs font-semibold text-terracotta hover:underline cursor-pointer">
+            Copy Text
+          </button>
+        </div>
+        <pre id="orderSummaryText" class="text-[11px] leading-relaxed text-navy/85 whitespace-pre-wrap font-sans bg-cream-card p-2.5 rounded-xl border border-sand/70 max-h-40 overflow-y-auto"></pre>
+        <p id="copyFeedback" class="text-[11px] font-semibold text-terracotta hidden"></p>
+        <p class="text-[11px] text-navy/65">
+          Ready to paste into Facebook Messenger, Instagram DM, or WhatsApp to lock your pre-order slot.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 4B. QUICK VIEW MODAL FOR PRODUCT DETAILS -->
+  <div id="quickViewModal" onclick="handleBackdropClick(event, 'quickViewModal')" class="fixed inset-0 z-50 bg-navy/65 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-cream text-navy border border-sand rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12">
+      <!-- Left Visual -->
+      <div id="qvVisualPane" class="md:col-span-5 p-6 flex flex-col items-center justify-center relative min-h-[220px]">
+        <button type="button" onclick="closeQuickView()" aria-label="Close modal" class="md:hidden absolute top-3 right-3 w-8 h-8 rounded-full bg-cream/90 text-navy flex items-center justify-center text-sm font-bold cursor-pointer">
+          ✕
+        </button>
+        <div id="qvGraphic" class="w-full flex items-center justify-center"></div>
+        <span id="qvCategoryTag" class="mt-4 px-3 py-1 rounded-full text-xs font-semibold bg-cream/90 text-navy border border-sand"></span>
+      </div>
+
+      <!-- Right Details -->
+      <div class="md:col-span-7 p-6 flex flex-col justify-between bg-cream-card">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-semibold text-terracotta">
+                <span id="qvDelivery"></span>
+                <span>•</span>
+                <span>Pre-Order</span>
+              </div>
+              <h3 id="qvTitle" class="font-display text-xl font-extrabold text-navy mt-1"></h3>
+            </div>
+            <button type="button" onclick="closeQuickView()" aria-label="Close modal" class="hidden md:flex w-8 h-8 rounded-xl bg-cream-muted hover:bg-sand text-navy items-center justify-center text-sm font-bold transition cursor-pointer shrink-0">
+              ✕
+            </button>
+          </div>
+
+          <div class="mt-3 flex items-baseline gap-3">
+            <span id="qvPrice" class="font-display text-2xl font-extrabold text-navy"></span>
+            <span id="qvAdvanceHint" class="text-xs font-semibold text-terracotta"></span>
+          </div>
+
+          <p id="qvDescription" class="text-sm text-navy/75 mt-3 leading-relaxed"></p>
+
+          <!-- Variant Selectors inside Quick View -->
+          <div class="mt-4 space-y-3">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Color</label>
+              <div id="qvColors" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-1.5">Model / Variant</label>
+              <div id="qvModels" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-sand flex items-center gap-3">
+          <button id="qvAddBtn" type="button" class="flex-1 bg-navy hover:bg-navy-light text-cream font-semibold text-sm py-3 px-4 rounded-xl transition cursor-pointer">
+            Add to Pre-Order Bag
+          </button>
+          <button type="button" onclick="closeQuickView(); openCartDrawer();" class="px-4 py-3 rounded-xl border border-sand bg-cream hover:bg-cream-muted text-xs font-semibold text-navy transition cursor-pointer">
+            Open Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy text-cream px-4 py-2.5 rounded-2xl shadow-lg border border-terracotta/40 text-xs sm:text-sm font-semibold hidden items-center gap-2 transition-all">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toastMessage">Added to Pre-Order Bag</span>
+  </div>
+
+  <script>
+    /**
+     * Curated Pre-Order Product Catalog for TROVEA (BDT ৳)
+     * Includes uncommon iPhone/Apple accessories and aesthetic Home Decor items.
+     */
+    const PRODUCTS = [
+      // --- GADGET ACCESSORIES (Uncommon iPhone Cases & Apple Accessories) ---
+      {
+        id: 'thermal-case',
+        name: 'Thermal Color-Changing iPhone Case',
+        category: 'Gadget Accessories',
+        price: 890,
+        deliveryDays: '15–20 days',
+        colors: ['Heat Teal-Gold', 'Midnight-Amber', 'Sage-Mist'],
+        models: ['iPhone 16 Pro', 'iPhone 15 Pro', 'iPhone 15'],
+        badge: 'Viral Case',
+        description: 'Temperature-reactive outer shell that shifts subtle color tones with warmth from your hand or pocket, paired with raised camera rim protection.',
+        artType: 'case-thermal'
+      },
+      {
+        id: 'retro-gameboy-case',
+        name: 'Retro Handheld Game Case for iPhone',
+        category: 'Gadget Accessories',
+        price: 960,
+        deliveryDays: '16–22 days',
+        colors: ['Classic Grey', 'Transparent Smoke', 'Retro Violet'],
+        models: ['iPhone 16 Pro Max', 'iPhone 15 Pro', 'iPhone 14 Pro'],
+        badge: 'Playable Buttons',
+        description: 'Nostalgic handheld console backplate with tactile buttons and built-in classic mini games for quick stress breaks between tasks.',
+        artType: 'case-retro'
+      },
+      {
+        id: 'magsafe-ring-case',
+        name: 'MagSafe Halo Ring Stand iPhone Case',
+        category: 'Gadget Accessories',
+        price: 840,
+        deliveryDays: '15–19 days',
+        colors: ['Midnight Navy', 'Warm Terracotta', 'Matte Sand'],
+        models: ['iPhone 16', 'iPhone 16 Pro', 'iPhone 15 Pro Max'],
+        badge: 'MagSafe Ready',
+        description: 'Slim magnetic-aligned case with an integrated 360-degree kickstand ring for hands-free desk viewing and secure one-hand grip.',
+        artType: 'case-magsafe'
+      },
+      {
+        id: 'alpine-loop-band',
+        name: 'Alpine Loop Woven Apple Watch Band',
+        category: 'Gadget Accessories',
+        price: 780,
+        deliveryDays: '15–20 days',
+        colors: ['Terracotta Rust', 'Starlight Cream', 'Deep Navy'],
+        models: ['42/44/45/49mm', '38/40/41mm'],
+        badge: 'Apple Watch',
+        description: 'High-strength dual-layer woven textile strap with a corrosion-resistant titanium-style G-hook clasp for all-day comfort.',
+        artType: 'watch-band'
+      },
+      {
+        id: 'mac-airpods-case',
+        name: 'Mini Retro Macintosh AirPods Case',
+        category: 'Gadget Accessories',
+        price: 720,
+        deliveryDays: '15–21 days',
+        colors: ['Vintage Beige', 'Warm Cream', 'Slate Grey'],
+        models: ['AirPods Pro 2', 'AirPods 3', 'AirPods 4'],
+        badge: 'Desk Cute',
+        description: 'Miniature desktop computer silhouette case for AirPods with bottom charging port cutout and LED indicator window.',
+        artType: 'airpods-retro'
+      },
+      {
+        id: 'airtag-keychain-mount',
+        name: 'Leatherette Twist-Lock AirTag Keychain',
+        category: 'Gadget Accessories',
+        price: 590,
+        deliveryDays: '15–18 days',
+        colors: ['Saddle Tan', 'Midnight Navy', 'Espresso'],
+        models: ['Apple AirTag (Universal)'],
+        badge: 'Everyday Carry',
+        description: 'Snug recessed AirTag holder with a sturdy keyring loop for house keys, backpacks, or travel pouches without bulk.',
+        artType: 'airtag-mount'
+      },
+      {
+        id: 'three-in-one-cable',
+        name: '3-in-1 Retractable Braided Cable',
+        category: 'Gadget Accessories',
+        price: 650,
+        deliveryDays: '15–20 days',
+        colors: ['Terracotta-Navy', 'Warm Ivory'],
+        models: ['USB-C + Lightning + Micro'],
+        badge: 'Tangle-Free',
+        description: 'Compact pull-and-lock multi-tip cable that keeps bags and travel pouches neat while supporting everyday charging and data sync.',
+        artType: 'cable-3in1'
+      },
+
+      // --- HOME DECOR (Aesthetic Lamps, Vases, Mirrors & Wall Pieces) ---
+      {
+        id: 'sunset-lamp',
+        name: 'Sunset Projection Warm USB Lamp',
+        category: 'Home Decor',
+        price: 1150,
+        deliveryDays: '16–22 days',
+        colors: ['Golden Sunset', 'Warm Amber Glow', 'Rose Dusk'],
+        models: ['Rotatable Lens + USB'],
+        badge: 'Room Mood',
+        description: 'Projects a soft golden-hour halo across bedroom walls or study corners for cozy evening ambience and photo backdrops.',
+        artType: 'lamp-sunset'
+      },
+      {
+        id: 'crystal-night-light',
+        name: '3D Engraved Crystal Ball Night Light',
+        category: 'Home Decor',
+        price: 920,
+        deliveryDays: '16–22 days',
+        colors: ['Warm White Base', 'Galaxy / Saturn 3D'],
+        models: ['6cm Crystal + Wood Base'],
+        badge: 'Gift Favorite',
+        description: 'Laser-etched 3D celestial motif inside clear optical crystal resting on a warm-toned base for bedside tables and shelves.',
+        artType: 'crystal-ball'
+      },
+      {
+        id: 'donut-vase',
+        name: 'Unbreakable Matte Donut Ceramic-Style Vase',
+        category: 'Home Decor',
+        price: 860,
+        deliveryDays: '15–21 days',
+        colors: ['Warm Cream', 'Terracotta Clay', 'Soft Sage'],
+        models: ['Hollow Ring Center (18cm)'],
+        badge: 'Drop-Resistant',
+        description: 'Sculptural hollow-ring silhouette made from durable lightweight polymer—ideal for dried pampas, stems, or standalone shelf styling.',
+        artType: 'donut-vase'
+      },
+      {
+        id: 'hexagon-mirror-set',
+        name: '3D Hexagon Acrylic Mirror Wall Set',
+        category: 'Home Decor',
+        price: 690,
+        deliveryDays: '15–20 days',
+        colors: ['Silver Reflection', 'Warm Bronze Tint'],
+        models: ['12-Piece Honeycomb Pack'],
+        badge: 'Peel & Stick',
+        description: 'Lightweight shatter-resistant acrylic hexagons with removable adhesive backing to create geometric accent patterns on smooth walls.',
+        artType: 'hex-mirror'
+      },
+      {
+        id: 'macrame-wall-hanging',
+        name: 'Handwoven Macrame Mini Wall Hanging',
+        category: 'Home Decor',
+        price: 750,
+        deliveryDays: '15–21 days',
+        colors: ['Natural Oatmeal', 'Terracotta Accent'],
+        models: ['Dowel Width 25cm'],
+        badge: 'Boho Texture',
+        description: 'Textured cotton cord knotting on a wooden rod that adds warmth and organic dimension to reading nooks, entryways, or studio walls.',
+        artType: 'macrame-wall'
+      },
+      {
+        id: 'magnetic-poster-frame',
+        name: 'Magnetic Wood Poster Hanger Frame',
+        category: 'Home Decor',
+        price: 680,
+        deliveryDays: '15–20 days',
+        colors: ['Walnut Tone', 'Natural Ash', 'Ebony Finish'],
+        models: ['A4 / 30cm Bar', 'A3 / 40cm Bar'],
+        badge: 'Swap Prints Fast',
+        description: 'Clean magnetic wooden bars that grip art prints or minimalist posters without glass glare or complicated framing hardware.',
+        artType: 'poster-frame'
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      category: 'All',
+      search: '',
+      sort: 'featured',
+      cart: [], // { id, name, price, deliveryDays, color, model, qty }
+      selectedVariants: {}, // { [productId]: { color, model } }
+      quickViewProductId: null,
+      lastOrderSummary: ''
+    };
+
+    // Initialize default variant selections for each product
+    PRODUCTS.forEach((p) => {
+      state.selectedVariants[p.id] = {
+        color: p.colors[0],
+        model: p.models[0]
+      };
+    });
+
+    /**
+     * Format BDT currency cleanly (e.g., ৳1,150)
+     */
+    function formatBDT(amount) {
+      return '৳' + Number(amount || 0).toLocaleString('en-BD');
+    }
+
+    /**
+     * Custom SVG artwork generator per product type so every card and quick-view
+     * looks crisp, styled, and cohesive with TROVEA's palette without relying on external images.
+     */
+    function renderProductArtwork(artType, category) {
+      const isTech = category === 'Gadget Accessories';
+      const bgClass = isTech
+        ? 'bg-gradient-to-br from-[#EFE9DC] via-[#F7F3EB] to-[#E3D9C6]'
+        : 'bg-gradient-to-br from-[#F4E8DC] via-[#F7F3EB] to-[#E6D6C3]';
+
+      let svgContent = '';
+      switch (artType) {
+        case 'case-thermal':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <defs>
+                <linearGradient id="thermGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#14213D"/>
+                  <stop offset="55%" stop-color="#C87D55"/>
+                  <stop offset="100%" stop-color="#E6A972"/>
+                </linearGradient>
+              </defs>
+              <rect x="22" y="10" width="56" height="100" rx="14" fill="url(#thermGrad)" stroke="#14213D" stroke-width="2.5"/>
+              <rect x="29" y="17" width="24" height="24" rx="8" fill="#14213D" fill-opacity="0.35" stroke="#F7F3EB" stroke-width="1.5"/>
+              <circle cx="36" cy="24" r="4.5" fill="#F7F3EB"/>
+              <circle cx="46" cy="24" r="4.5" fill="#F7F3EB"/>
+              <circle cx="36" cy="34" r="4.5" fill="#F7F3EB"/>
+              <circle cx="50" cy="62" r="10" stroke="#F7F3EB" stroke-width="2" stroke-dasharray="3 2"/>
+            </svg>`;
+          break;
+        case 'case-retro':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <rect x="20" y="10" width="60" height="100" rx="12" fill="#E8E1D5" stroke="#14213D" stroke-width="2.5"/>
+              <rect x="28" y="20" width="44" height="34" rx="4" fill="#14213D"/>
+              <rect x="33" y="25" width="34" height="24" rx="2" fill="#9BB09A"/>
+              <circle cx="35" cy="74" r="7" fill="#14213D"/>
+              <circle cx="63" cy="70" r="4" fill="#C87D55"/>
+              <circle cx="71" cy="77" r="4" fill="#14213D"/>
+            </svg>`;
+          break;
+        case 'case-magsafe':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <rect x="22" y="10" width="56" height="100" rx="14" fill="#14213D"/>
+              <rect x="29" y="17" width="22" height="22" rx="7" fill="#1E3057" stroke="#C87D55" stroke-width="1.5"/>
+              <circle cx="50" cy="64" r="15" stroke="#F7F3EB" stroke-width="3"/>
+              <rect x="46" y="77" width="8" height="14" rx="4" fill="#C87D55"/>
+            </svg>`;
+          break;
+        case 'watch-band':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <rect x="36" y="8" width="28" height="32" rx="5" fill="#C87D55" stroke="#14213D" stroke-width="2"/>
+              <rect x="36" y="80" width="28" height="32" rx="5" fill="#C87D55" stroke="#14213D" stroke-width="2"/>
+              <rect x="30" y="38" width="40" height="44" rx="11" fill="#14213D" stroke="#F7F3EB" stroke-width="2"/>
+              <rect x="35" y="43" width="30" height="34" rx="7" fill="#0B1324"/>
+              <rect x="69" y="51" width="4" height="14" rx="2" fill="#C87D55"/>
+            </svg>`;
+          break;
+        case 'airpods-retro':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <rect x="26" y="22" width="48" height="62" rx="8" fill="#F2ECE1" stroke="#14213D" stroke-width="2.5"/>
+              <rect x="33" y="29" width="34" height="24" rx="3" fill="#14213D"/>
+              <line x1="36" y1="67" x2="54" y2="67" stroke="#14213D" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="36" y1="73" x2="54" y2="73" stroke="#14213D" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="65" cy="70" r="3.5" fill="#C87D55"/>
+              <circle cx="50" cy="94" r="4.5" fill="#C87D55"/>
+            </svg>`;
+          break;
+        case 'airtag-mount':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <circle cx="50" cy="24" r="10" stroke="#14213D" stroke-width="3"/>
+              <path d="M34 44C34 37 41 33 50 33C59 33 66 37 66 44V90C66 97 59 102 50 102C41 102 34 97 34 90V44Z" fill="#C87D55" stroke="#14213D" stroke-width="2.2"/>
+              <circle cx="50" cy="66" r="11" fill="#F7F3EB" stroke="#14213D" stroke-width="2"/>
+            </svg>`;
+          break;
+        case 'cable-3in1':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <circle cx="50" cy="54" r="24" fill="#14213D" stroke="#C87D55" stroke-width="2.5"/>
+              <circle cx="50" cy="54" r="11" fill="none" stroke="#F7F3EB" stroke-width="3"/>
+              <path d="M30 66L20 92M50 78V98M70 66L80 92" stroke="#14213D" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="20" cy="94" r="4" fill="#C87D55"/>
+              <circle cx="50" cy="100" r="4" fill="#C87D55"/>
+              <circle cx="80" cy="94" r="4" fill="#C87D55"/>
+            </svg>`;
+          break;
+        case 'lamp-sunset':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <circle cx="56" cy="44" r="24" fill="#F4B166" fill-opacity="0.35"/>
+              <circle cx="56" cy="44" r="13" fill="#C87D55"/>
+              <rect x="26" y="94" width="48" height="8" rx="4" fill="#14213D"/>
+              <path d="M40 94V56L54 44" stroke="#14213D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`;
+          break;
+        case 'crystal-ball':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <defs>
+                <radialGradient id="crysGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="65%" stop-color="#DCE8F5"/>
+                  <stop offset="100%" stop-color="#C87D55" stop-opacity="0.45"/>
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="54" r="26" fill="url(#crysGrad)" stroke="#14213D" stroke-width="2"/>
+              <ellipse cx="50" cy="54" rx="14" ry="5" transform="rotate(-22 50 54)" stroke="#14213D" stroke-width="1.5"/>
+              <circle cx="50" cy="54" r="4.5" fill="#C87D55"/>
+              <rect x="30" y="80" width="40" height="12" rx="5" fill="#14213D"/>
+            </svg>`;
+          break;
+        case 'donut-vase':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <path d="M50 24C32 24 20 38 20 58C20 80 32 96 50 96C68 96 80 80 80 58C80 38 68 24 50 24ZM50 72C43 72 38 66 38 58C38 50 43 44 50 44C57 44 62 50 62 58C62 66 57 72 50 72Z" fill="#C87D55" stroke="#14213D" stroke-width="2.2"/>
+            </svg>`;
+          break;
+        case 'hex-mirror':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <polygon points="50,18 68,28 68,48 50,58 32,48 32,28" fill="#F7F3EB" stroke="#14213D" stroke-width="2.2"/>
+              <polygon points="30,54 48,64 48,84 30,94 12,84 12,64" fill="#E6DDD0" stroke="#14213D" stroke-width="2"/>
+              <polygon points="70,54 88,64 88,84 70,94 52,84 52,64" fill="#C87D55" fill-opacity="0.35" stroke="#14213D" stroke-width="2"/>
+            </svg>`;
+          break;
+        case 'macrame-wall':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <rect x="20" y="20" width="60" height="6" rx="3" fill="#14213D"/>
+              <path d="M30 26V86M40 26V96M50 26V102M60 26V96M70 26V86" stroke="#C87D55" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M28 42H72M34 56H66" stroke="#14213D" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`;
+          break;
+        case 'poster-frame':
+          svgContent = `
+            <svg class="w-24 h-28 drop-shadow-sm" viewBox="0 0 100 120" fill="none">
+              <rect x="28" y="24" width="44" height="68" rx="2" fill="#F7F3EB" stroke="#14213D" stroke-width="1.5"/>
+              <circle cx="50" cy="52" r="11" fill="#C87D55"/>
+              <path d="M34 80L46 66L56 75L66 64" stroke="#14213D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="22" y="18" width="56" height="6" rx="2" fill="#14213D"/>
+              <rect x="22" y="92" width="56" height="6" rx="2" fill="#14213D"/>
+            </svg>`;
+          break;
+        default:
+          svgContent = `<div class="font-display font-bold text-navy text-xl">TROVEA</div>`;
+      }
+
+      return { bgClass, svgContent };
+    }
+
+    /**
+     * Filter & sort products based on current state
+     */
+    function getFilteredProducts() {
+      const query = state.search.trim().toLowerCase();
+
+      let list = PRODUCTS.filter((item) => {
+        const matchesCategory = state.category === 'All' || item.category === state.category;
+        const matchesQuery =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.description.toLowerCase().includes(query) ||
+          item.models.some((m) => m.toLowerCase().includes(query)) ||
+          item.colors.some((c) => c.toLowerCase().includes(query));
+        return matchesCategory && matchesQuery;
+      });
+
+      if (state.sort === 'price-asc') {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (state.sort === 'price-desc') {
+        list = [...list].sort((a, b) => b.price - a.price);
+      } else if (state.sort === 'delivery-asc') {
+        const getMinDay = (str) => parseInt(str, 10) || 99;
+        list = [...list].sort((a, b) => getMinDay(a.deliveryDays) - getMinDay(b.deliveryDays));
+      }
+
+      return list;
+    }
+
+    /**
+     * Render Product Grid Cards
+     */
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const counter = document.getElementById('resultCounter');
+      const heading = document.getElementById('catalogHeading');
+
+      heading.textContent =
+        state.category === 'All'
+          ? 'All Curated Pre-Order Items'
+          : `${state.category} — Pre-Order`;
+
+      const filtered = getFilteredProducts();
+      counter.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map((product) => {
+          const { bgClass, svgContent } = renderProductArtwork(product.artType, product.category);
+          const currentVar = state.selectedVariants[product.id];
+          const estAdvance = Math.round(product.price * 0.4);
+
+          const colorOptionsHtml = product.colors
+            .map(
+              (c) =>
+                `<option value="${escapeHtml(c)}" ${currentVar.color === c ? 'selected' : ''}>${escapeHtml(c)}</option>`
+            )
+            .join('');
+
+          const modelOptionsHtml = product.models
+            .map(
+              (m) =>
+                `<option value="${escapeHtml(m)}" ${currentVar.model === m ? 'selected' : ''}>${escapeHtml(m)}</option>`
+            )
+            .join('');
+
+          return `
+            <article class="product-card bg-cream-card border border-sand rounded-3xl overflow-hidden flex flex-col justify-between">
+              <div>
+                <!-- Visual Header -->
+                <div class="${bgClass} p-5 flex items-center justify-center relative border-b border-sand/60">
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-cream/90 text-navy border border-sand">
+                    ${escapeHtml(product.badge)}
+                  </span>
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-navy text-cream">
+                    ${escapeHtml(product.deliveryDays)}
+                  </span>
+                  <div class="pt-3">${svgContent}</div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-4 sm:p-5">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+                    ${escapeHtml(product.category)}
+                  </div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-navy mt-1 leading-snug">
+                    ${escapeHtml(product.name)}
+                  </h3>
+
+                  <div class="mt-2.5 flex items-baseline justify-between gap-2">
+                    <div>
+                      <span class="font-display text-xl font-extrabold text-navy">${formatBDT(product.price)}</span>
+                      <span class="text-[11px] text-navy/60 ml-1">Pre-Order</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-terracotta">
+                      ~${formatBDT(estAdvance)} adv
+                    </span>
+                  </div>
+
+                  <!-- Color & Model Selectors -->
+                  <div class="mt-3.5 grid grid-cols-1 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-navy/70 mb-1">Color</label>
+                      <select
+                        aria-label="Select color for ${escapeHtml(product.name)}"
+                        onchange="updateCardVariant('${product.id}', 'color', this.value)"
+                        class="w-full px-2.5 py-1.5 text-xs font-medium bg-cream border border-sand rounded-xl text-navy focus:outline-none focus:ring-2 focus:ring-terracotta/50 cursor-pointer"
+                      >
+                        ${colorOptionsHtml}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-navy/70 mb-1">Model / Option</label>
+                      <select
+                        aria-label="Select model for ${escapeHtml(product.name)}"
+                        onchange="updateCardVariant('${product.id}', 'model', this.value)"
+                        class="w-full px-2.5 py-1.5 text-xs font-medium bg-cream border border-sand rounded-xl text-navy focus:outline-none focus:ring-2 focus:ring-terracotta/50 cursor-pointer"
+                      >
+                        ${modelOptionsHtml}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="addToCart('${product.id}')"
+                  class="flex-1 bg-navy hover:bg-navy-light text-cream text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition cursor-pointer"
+                >
+                  Add to Pre-Order Bag
+                </button>
+                <button
+                  type="button"
+                  onclick="openQuickView('${product.id}')"
+                  class="px-3 py-2.5 rounded-xl bg-cream-muted hover:bg-sand text-navy text-xs sm:text-sm font-semibold border border-sand transition cursor-pointer"
+                >
+                  Quick View
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Update selected color/model for a product
+     */
+    function updateCardVariant(productId, field, value) {
+      if (!state.selectedVariants[productId]) return;
+      state.selectedVariants[productId][field] = value;
+    }
+
+    /**
+     * Set Category Filter & Update Tab Active Styles
+     */
+    function setCategory(category) {
+      state.category = category;
+      updateCategoryTabs();
+      renderProducts();
+    }
+
+    function updateCategoryTabs() {
+      document.querySelectorAll('.category-tab').forEach((btn) => {
+        const isActive = btn.getAttribute('data-category') === state.category;
+        if (isActive) {
+          btn.className =
+            'category-tab px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy text-cream shadow-2xs transition-all cursor-pointer whitespace-nowrap';
+        } else {
+          btn.className =
+            'category-tab px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-navy/75 hover:text-navy hover:bg-cream-card/70 transition-all cursor-pointer whitespace-nowrap';
+        }
+      });
+    }
+
+    function handleSearch(val) {
+      state.search = val;
+      renderProducts();
+    }
+
+    function handleSort(val) {
+      state.sort = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.category = 'All';
+      state.search = '';
+      state.sort = 'featured';
+      const searchInput = document.getElementById('searchInput');
+      const sortSelect = document.getElementById('sortSelect');
+      if (searchInput) searchInput.value = '';
+      if (sortSelect) sortSelect.value = 'featured';
+      updateCategoryTabs();
+      renderProducts();
+    }
+
+    function scrollToCatalog() {
+      const el = document.getElementById('showcase');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /**
+     * Pre-Order Bag Operations
+     */
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const variant = state.selectedVariants[productId] || {
+        color: product.colors[0],
+        model: product.models[0]
+      };
+
+      const existingIndex = state.cart.findIndex(
+        (item) =>
+          item.id === product.id &&
+          item.color === variant.color &&
+          item.model === variant.model
+      );
+
+      if (existingIndex > -1) {
+        state.cart[existingIndex].qty += 1;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          deliveryDays: product.deliveryDays,
+          color: variant.color,
+          model: variant.model,
+          qty: 1
+        });
+      }
+
+      renderCart();
+      showToast(`Added "${product.name}" to Pre-Order Bag`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      const nextQty = state.cart[index].qty + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(index, 1);
+      } else {
+        state.cart[index].qty = nextQty;
+      }
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cartBadgeCount');
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const advanceEl = document.getElementById('cartAdvance');
+      const codEl = document.getElementById('cartCodBalance');
+
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const estimatedAdvance = Math.round(subtotal * 0.4);
+      const estimatedCod = Math.max(0, subtotal - estimatedAdvance);
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = formatBDT(subtotal);
+      advanceEl.textContent = formatBDT(estimatedAdvance);
+      codEl.textContent = formatBDT(estimatedCod);
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 bg-cream-card border border-sand rounded-2xl">
+            <p class="font-display font-bold text-navy text-base">Your Pre-Order Bag is empty</p>
+            <p class="text-xs text-navy/65 mt-1">
+              Pick any iPhone/Apple accessory or Home Decor piece to calculate your 40% advance and order summary.
+            </p>
+            <button type="button" onclick="closeCartDrawer(); scrollToCatalog();" class="mt-4 inline-flex items-center justify-center bg-navy text-cream text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer">
+              Browse Items
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart
+        .map(
+          (item, idx) => `
+          <div class="bg-cream-card border border-sand rounded-2xl p-3.5 flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-display font-bold text-sm text-navy leading-snug">${escapeHtml(item.name)}</h4>
+                <p class="text-[11px] text-navy/65 mt-0.5">
+                  ${escapeHtml(item.color)} • ${escapeHtml(item.model)}
+                </p>
+                <p class="text-[11px] text-terracotta font-semibold mt-0.5">
+                  Est. ${escapeHtml(item.deliveryDays)}
+                </p>
+              </div>
+              <button type="button" onclick="removeCartItem(${idx})" aria-label="Remove item" class="text-xs text-navy/45 hover:text-navy font-semibold px-1.5 py-0.5 rounded cursor-pointer">
+                Remove
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-sand/70">
+              <div class="inline-flex items-center gap-2 bg-cream border border-sand rounded-xl px-1.5 py-0.5">
+                <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg hover:bg-cream-muted font-bold text-sm flex items-center justify-center cursor-pointer">
+                  −
+                </button>
+                <span class="text-xs font-bold min-w-[18px] text-center">${item.qty}</span>
+                <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg hover:bg-cream-muted font-bold text-sm flex items-center justify-center cursor-pointer">
+                  +
+                </button>
+              </div>
+              <div class="text-right">
+                <span class="font-display font-bold text-sm text-navy">${formatBDT(item.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /**
+     * Open / Close Cart Drawer
+     */
+    function openCartDrawer() {
+      const backdrop = document.getElementById('cartBackdrop');
+      const drawer = document.getElementById('cartDrawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cartBackdrop');
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 280);
+    }
+
+    /**
+     * Quick View Modal Logic
+     */
+    function openQuickView(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      state.quickViewProductId = product.id;
+      const variant = state.selectedVariants[product.id];
+      const { bgClass, svgContent } = renderProductArtwork(product.artType, product.category);
+
+      const pane = document.getElementById('qvVisualPane');
+      pane.className = `md:col-span-5 p-6 flex flex-col items-center justify-center relative min-h-[220px] ${bgClass}`;
+
+      document.getElementById('qvGraphic').innerHTML = svgContent;
+      document.getElementById('qvCategoryTag').textContent = product.category;
+      document.getElementById('qvDelivery').textContent = `Est. ${product.deliveryDays}`;
+      document.getElementById('qvTitle').textContent = product.name;
+      document.getElementById('qvPrice').textContent = formatBDT(product.price);
+      document.getElementById('qvAdvanceHint').textContent = `~${formatBDT(Math.round(product.price * 0.4))} (40% advance)`;
+      document.getElementById('qvDescription').textContent = product.description;
+
+      // Render color pills
+      const colorsEl = document.getElementById('qvColors');
+      colorsEl.innerHTML = product.colors
+        .map((c) => {
+          const active = variant.color === c;
+          return `<button type="button" onclick="selectQuickViewVariant('color', '${escapeJs(c)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            active
+              ? 'bg-navy text-cream border-navy'
+              : 'bg-cream text-navy border-sand hover:bg-cream-muted'
+          }">${escapeHtml(c)}</button>`;
+        })
+        .join('');
+
+      // Render model pills
+      const modelsEl = document.getElementById('qvModels');
+      modelsEl.innerHTML = product.models
+        .map((m) => {
+          const active = variant.model === m;
+          return `<button type="button" onclick="selectQuickViewVariant('model', '${escapeJs(m)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            active
+              ? 'bg-terracotta text-cream border-terracotta'
+              : 'bg-cream text-navy border-sand hover:bg-cream-muted'
+          }">${escapeHtml(m)}</button>`;
+        })
+        .join('');
+
+      document.getElementById('qvAddBtn').onclick = function () {
+        addToCart(product.id);
+        closeQuickView();
+      };
+
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectQuickViewVariant(field, value) {
+      const pid = state.quickViewProductId;
+      if (!pid) return;
+      state.selectedVariants[pid][field] = value;
+      // Sync dropdown on card if present
+      renderProducts();
+      openQuickView(pid);
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.quickViewProductId = null;
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        closeQuickView();
+      }
+    }
+
+    /**
+     * Submit Quick Pre-Order Request & Generate Shareable Summary
+     */
+    function submitPreorderRequest(event) {
+      event.preventDefault();
+
+      if (state.cart.length === 0) {
+        showToast('Add at least one item to your Pre-Order Bag first');
+        return;
+      }
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const city = document.getElementById('customerCity').value.trim();
+
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const advance = Math.round(subtotal * 0.4);
+      const cod = Math.max(0, subtotal - advance);
+
+      const itemLines = state.cart
+        .map(
+          (item, idx) =>
+            `${idx + 1}. ${item.name} (${item.color}, ${item.model}) x${item.qty} — ${formatBDT(item.price * item.qty)} [${item.deliveryDays}]`
+        )
+        .join('\n');
+
+      const summary = [
+        'TROVEA — Pre-Order Request',
+        `Customer: ${name}`,
+        `Phone/WhatsApp: ${phone}`,
+        `Area: ${city}`,
+        'Items:',
+        itemLines,
+        `Subtotal: ${formatBDT(subtotal)}`,
+        `Est. Advance (40%): ${formatBDT(advance)}`,
+        `Est. COD Balance: ${formatBDT(cod)}`,
+        'Delivery: 15–22 Business Days'
+      ].join('\n');
+
+      state.lastOrderSummary = summary;
+
+      const summaryBox = document.getElementById('orderSummaryBox');
+      const summaryText = document.getElementById('orderSummaryText');
+      const feedback = document.getElementById('copyFeedback');
+
+      summaryText.textContent = summary;
+      feedback.classList.add('hidden');
+      summaryBox.classList.remove('hidden');
+
+      showToast('Pre-order summary ready to copy & share');
+    }
+
+    /**
+     * Copy order summary using execCommand fallback safe for sandboxed iframes
+     */
+    function copyOrderSummary() {
+      const text = state.lastOrderSummary || document.getElementById('orderSummaryText').textContent;
+      const feedback = document.getElementById('copyFeedback');
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'absolute';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        const successful = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        feedback.textContent = successful
+          ? 'Copied! Paste directly into Facebook, Instagram, or WhatsApp.'
+          : 'Select and copy the summary text above.';
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Select and copy the summary text above.';
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Non-blocking Toast helper
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    /**
+     * HTML & JS string escaping helpers
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Boot application
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+      updateCategoryTabs();
+      renderProducts();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
